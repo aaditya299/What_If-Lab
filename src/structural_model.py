@@ -24,15 +24,18 @@ def simulate(n,rng,intervention=None):
 
 def compare_interventions(n, study_hours_values):
     results = []
+    rng =np.random.default_rng(42)
+    baseline_data=simulate(n,rng)
+    baseline_mean=baseline_data["exam_score"].mean()
     for hours in study_hours_values:
-        rng = np.random.default_rng(42)
 
         data = simulate(n, rng, {"study_hours": hours})
         avg_score = data["exam_score"].mean()
-
+        causal_effect=avg_score-baseline_mean
         results.append({
             "study_hours": hours,
-            "average_score": avg_score
+            "average_score": avg_score,
+            "causal_effect":causal_effect,
         })
     return pd.DataFrame(results)
 
