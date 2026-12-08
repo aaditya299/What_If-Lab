@@ -22,3 +22,10 @@ filtered_corr=filtered["study_hours"].corr(filtered["family_income"])
 
 print("Overall correlation: ",overall_corr)
 print("Scholarship==1 correlation:",filtered_corr)
+
+not_filtered = data[data["scholarship"] == 0]
+not_filtered_corr = not_filtered["study_hours"].corr(
+    not_filtered["family_income"]
+)
+
+print("Scholarship == 0:", not_filtered_corr)
